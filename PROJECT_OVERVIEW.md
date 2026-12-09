@@ -30,7 +30,7 @@ src/
     globals.css   CSS variables design system
 
 scripts/
-  externalize-inline-scripts.mjs  Post-build sanitizer for Chrome Web Store CSP compliance
+  assemble-extension.mjs  Copies the extension package into out/ without the Next.js bundle
 ```
 
 ## Runtime Flow
@@ -101,7 +101,7 @@ npm install                     # Install dependencies
 npm run dev                     # Start dev server
 npm run typecheck               # Check TypeScript errors
 npm run lint                    # Run ESLint checks
-npm run build                   # Compile extension + build pages + externalizer
+npm run build                   # Compile readable extension scripts into out/
 npm run package:chrome          # Compress out/ into swiss-blade-chrome.zip
 ```
 
