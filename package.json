@@ -1,15 +1,15 @@
 {
   "name": "swiss-blade",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": false,
   "description": "Open-source Swiss Blade Chrome extension for ad blocking, video detection & download, screenshot tools, and site storage inspection.",
   "scripts": {
     "dev": "next dev",
-    "build": "npm run build:extension-scripts && next build && node scripts/externalize-inline-scripts.mjs",
-    "build:extension-scripts": "esbuild extension/background.ts extension/content.ts extension/popup.ts --bundle --format=iife --target=chrome114 --outdir=public",
+    "build": "npm run build:extension-scripts && node scripts/assemble-extension.mjs",
+    "build:extension-scripts": "esbuild extension/background.ts extension/content.ts extension/popup.ts --bundle --format=iife --target=chrome114 --minify=false --outdir=public",
     "lint": "eslint src extension --ext .ts,.tsx",
     "typecheck": "tsc --noEmit",
-    "package:chrome": "npm run build && cd out && zip -r -9 ../swiss-blade-chrome.zip . -x \"*.DS_Store\" -x \"__MACOSX*\" -x \"_metadata/*\" -x \"_next/*\""
+    "package:chrome": "npm run build && rm -f swiss-blade-chrome.zip && cd out && zip -r -9 ../swiss-blade-chrome.zip . -x \"*.DS_Store\" -x \"__MACOSX*\" -x \"_metadata/*\""
   },
   "dependencies": {
     "@types/chrome": "^0.0.268",
